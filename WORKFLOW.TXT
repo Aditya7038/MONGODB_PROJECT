@@ -1,0 +1,8 @@
+The front end sends the data as JSON to FastAPI.
+FastAPI gives it to Pydantic, which checks it against the schema.
+If it's valid, you get a Python object, and model dump turns it into a plain dictionary.
+Config has already made the client, using the connection string read from the dot env file.
+Insert one gives the dictionary to pymongo, which converts it to BSON and sends it to Atlas.
+Atlas stores it and sends back the inserted id as BSON, and pymongo turns it into a Python ObjectId.
+FastAPI can't convert an ObjectId into JSON, so the route changes it to a string with str.
+FastAPI sends that string to the front end as JSON.
